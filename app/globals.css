@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f0e6;
+  --paper-2: #ebe4d4;
+  --surface: #fbf9f2;
+  --forest: #20402e;
+  --forest-deep: #16301f;
+  --moss: #3b5a41;
+  --cedar: #bd6a37;
+  --cedar-deep: #a1572b;
+  --sage: #cbd4bd;
+  --ink: #232a20;
+  --muted: #6b7263;
+  --faint: #9aa088;
+  --line: #ddd5c2;
+  --line-soft: #e7e1d2;
+
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), "Hanken Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), "Newsreader", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.italic-accent { font-style: italic; font-weight: 400; }
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--forest); color: var(--paper); }
+
+/* Organic arch motif — rounded-top image frame */
+.arch-top { border-radius: 50% 50% 14px 14px / 28% 28% 4px 4px; }
+.arch-soft { border-radius: 220px 220px 18px 18px; }
+
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cedar-deep);
+}
+
+/* Hand-drawn underline accent */
+.tag-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 13px; color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
